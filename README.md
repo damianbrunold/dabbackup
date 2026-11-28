@@ -288,7 +288,7 @@ The Scheme port is **CLI-only** — the dabscm runtime ships no windowing toolki
 
 # Once a week: keep 90 days of daily snapshots, then one per month for two
 # years, then one per year (older snapshots are squashed, not just deleted)
-0 3 * * 0  cd /opt/dabbak && scm dabbak.scm prune --keep-days 90 --keep-monthly 24 --keep-yearly all --force --json >> /var/log/dabbak.log
+0 3 * * 0  cd /opt/dabbak && scm dabbak.scm prune --keep-days 90 --keep-monthly 24 --keep-yearly all --force --json >> /var/log/dabbak.log 2>&1
 ```
 
 The per-config lockfile guarantees a manual `dabbak backup` and the cron job can't run at the same time.
